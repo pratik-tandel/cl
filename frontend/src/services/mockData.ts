@@ -1,0 +1,158 @@
+import { OcrPage, PatientSummary } from '../types';
+
+export const MOCK_SUMMARY: PatientSummary = {
+  reasonForReferral:
+    'Referred by Dr. Sarah Mitchell (GP) for specialist review of poorly controlled Type 2 Diabetes Mellitus. Recent HbA1c 9.2%. Concerns regarding early diabetic nephropathy and worsening glycaemic control despite current oral therapy.',
+
+  allergies: [
+    { text: 'Penicillin — anaphylaxis (documented 2009)', page: 1 },
+    { text: 'Sulfonamides — generalised rash', page: 1 },
+  ],
+
+  medications: [
+    { text: 'Metformin 1000mg orally twice daily', page: 2 },
+    { text: 'Lisinopril 10mg orally once daily', page: 2 },
+    { text: 'Atorvastatin 40mg orally nocte', page: 2 },
+    { text: 'Aspirin 100mg orally once daily', page: 2 },
+    { text: 'Empagliflozin (Jardiance) 10mg orally once daily — commenced January 2024', page: 2 },
+  ],
+
+  medicalHistory: [
+    { text: 'Type 2 Diabetes Mellitus — diagnosed 2018', page: 1 },
+    { text: 'Hypertension — diagnosed 2016', page: 1 },
+    { text: 'Hypercholesterolaemia — diagnosed 2017', page: 1 },
+    { text: 'Stage 2 Chronic Kidney Disease — eGFR 58 mL/min/1.73m²', page: 3 },
+    { text: 'Non-alcoholic fatty liver disease — ultrasound confirmed June 2022', page: 4 },
+  ],
+
+  socialHistory: [
+    { text: 'Ex-smoker — quit 2010, 15 pack-year history', page: 4 },
+    { text: 'Alcohol — 2–3 standard drinks per week', page: 4 },
+    { text: 'Retired secondary school teacher, largely sedentary', page: 4 },
+    { text: 'BMI 31.4 kg/m², weight 88 kg, height 167 cm', page: 4 },
+    { text: 'Lives with spouse, independent with ADLs', page: 4 },
+  ],
+
+  timeline: [
+    { text: '2016 — Hypertension diagnosed; Lisinopril commenced', page: 1 },
+    { text: '2018 — T2DM diagnosed; Metformin 500mg commenced', page: 1 },
+    { text: 'March 2023 — HbA1c 8.1%; Metformin dose increased to 1000mg BD', page: 3 },
+    { text: 'September 2023 — eGFR declined to 58; nephrology referral placed', page: 3 },
+    { text: 'January 2024 — HbA1c 9.2%; Empagliflozin added', page: 3 },
+    { text: 'March 2024 — Current referral for specialist endocrinology review', page: 5 },
+  ],
+
+  unresolvedText: [
+    { text: 'Diabetic retinal screening overdue — last completed 2021', page: 5 },
+    { text: 'Patient reports intermittent bilateral lower limb paraesthesia — not yet investigated', page: 5 },
+    { text: 'Microalbuminuria result from February 2024 not included in referral pack', page: 3 },
+  ],
+};
+
+export const MOCK_PAGES: OcrPage[] = [
+  {
+    pageNumber: 1,
+    text: [
+      'REFERRAL LETTER',
+      'To: Endocrinology Department',
+      'From: Dr. Sarah Mitchell, MBBS FRACGP',
+      'Mitchell Family Medical Practice, 42 Collins Street, Melbourne VIC 3000',
+      'Date: 14 March 2024',
+      '',
+      'Re: Margaret Chen, DOB 12/04/1958',
+      '',
+      'Dear Specialist,',
+      '',
+      'I am referring Mrs Chen for specialist review of her Type 2 Diabetes Mellitus.',
+      'Her glycaemic control has deteriorated significantly over the past 12 months.',
+      'Most recent HbA1c was 9.2% (January 2024).',
+      '',
+      'Past Medical History:',
+      'Type 2 Diabetes Mellitus — diagnosed 2018',
+      'Hypertension — diagnosed 2016',
+      'Hypercholesterolaemia — diagnosed 2017',
+      '',
+      'Allergies: Penicillin (anaphylaxis, documented 2009), Sulfonamides (rash)',
+    ].join('\n'),
+    confidence: 0.97,
+  },
+  {
+    pageNumber: 2,
+    text: [
+      'Current Medications:',
+      'Metformin 1000mg orally twice daily',
+      'Lisinopril 10mg orally once daily',
+      'Atorvastatin 40mg orally nocte',
+      'Aspirin 100mg orally once daily',
+      'Empagliflozin (Jardiance) 10mg orally once daily',
+      '',
+      'Examination findings:',
+      'BP 138/84 mmHg, HR 72 bpm, regular',
+      'Weight 88 kg, Height 167 cm, BMI 31.4',
+      'Peripheral pulses intact bilaterally',
+      'Mild bilateral ankle oedema',
+    ].join('\n'),
+    confidence: 0.96,
+  },
+  {
+    pageNumber: 3,
+    text: [
+      'Recent Investigations:',
+      'HbA1c: 9.2% (January 2024) — target <7.0%',
+      'HbA1c: 8.1% (March 2023)',
+      'eGFR: 58 mL/min/1.73m² (September 2023)',
+      'Fasting glucose: 11.4 mmol/L',
+      'Total cholesterol: 4.2 mmol/L, LDL 2.1 mmol/L',
+      '',
+      'Microalbuminuria result from February 2024 not included in referral pack.',
+      '',
+      'Dose escalation history:',
+      'March 2023 — Metformin dose increased to 1000mg BD',
+      'September 2023 — eGFR decline noted; nephrology referral placed',
+      'January 2024 — HbA1c 9.2%; Empagliflozin added',
+    ].join('\n'),
+    confidence: 0.95,
+  },
+  {
+    pageNumber: 4,
+    text: [
+      'Social History:',
+      'Ex-smoker — quit 2010, 15 pack-year history',
+      'Alcohol — 2-3 standard drinks per week',
+      'Retired secondary school teacher, largely sedentary lifestyle',
+      'Lives with spouse, independent with ADLs',
+      '',
+      'Family History:',
+      'Father — T2DM, ischaemic heart disease',
+      'Mother — hypertension, stroke age 72',
+      '',
+      'Relevant Imaging:',
+      'Abdominal ultrasound June 2022: Consistent with non-alcoholic fatty liver disease.',
+      'No hepatic masses identified.',
+    ].join('\n'),
+    confidence: 0.94,
+  },
+  {
+    pageNumber: 5,
+    text: [
+      'Outstanding Issues / Reason for Referral:',
+      '',
+      '1. Optimisation of glycaemic management',
+      '2. Review of current oral hypoglycaemic regimen',
+      '3. Assessment of diabetic complications',
+      '',
+      'Overdue screening:',
+      'Diabetic retinal screening overdue — last completed 2021',
+      '',
+      'Patient-reported symptoms:',
+      'Intermittent bilateral lower limb paraesthesia — not yet investigated',
+      '',
+      'Please review and advise on further management.',
+      '',
+      'Yours sincerely,',
+      'Dr. Sarah Mitchell',
+      'MBBS FRACGP',
+    ].join('\n'),
+    confidence: 0.98,
+  },
+];
